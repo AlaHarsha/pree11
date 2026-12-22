@@ -1,0 +1,1378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Special Surprise ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fff0f6;
+            color: #66334d;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* =========================
+           PAGE 1 - WELCOME SCREEN
+        ========================= */
+
+        #welcome {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff5fa;
+        }
+
+        #startBtn {
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(
+                135deg, #ff4081, #ff79ac
+            );
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 8px 30px #ff408150;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        #surprise {
+            display: none;
+        }
+
+        section {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* =========================
+           PAGE 2 - GIFT BOX
+        ========================= */
+
+        #birthday {
+            background: linear-gradient(
+                135deg,
+                #ffe4ef,
+                #e9dcff,
+                #fff2dc
+            );
+        }
+
+        .gift {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 40px auto;
+            animation: bounce 2s infinite;
+        }
+
+        .gift-box {
+            position: absolute;
+            bottom: 0;
+            width: 180px;
+            height: 130px;
+            background: #ff4081;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px #0002;
+        }
+
+        .gift-box::before {
+            content: "";
+            position: absolute;
+            width: 28px;
+            height: 100%;
+            background: #ffd166;
+            left: 76px;
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 30px;
+            left: -10px;
+            width: 200px;
+            height: 35px;
+            background: #e91e63;
+            border-radius: 7px;
+            z-index: 2;
+            transition: transform 1s;
+        }
+
+        .gift-lid::before {
+            content: "";
+            position: absolute;
+            left: 86px;
+            width: 28px;
+            height: 35px;
+            background: #ffd166;
+        }
+
+        .bow {
+            position: absolute;
+            top: -45px;
+            left: 55px;
+            font-size: 65px;
+        }
+
+        .gift.open .gift-lid {
+            transform: translateY(-100px)
+                       rotate(-20deg);
+        }
+
+        .gift.open {
+            animation: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* BIRTHDAY GREETING CARD */
+
+        .birthday-card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 25px;
+            border-radius: 25px;
+            border: 2px solid white;
+            box-shadow: 0 15px 50px #a34c7520;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: 1s ease;
+        }
+
+        .birthday-card.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .birthday-card h1 {
+            font-size: clamp(32px, 6vw, 55px);
+            color: #e91e63;
+            margin-bottom: 20px;
+        }
+
+        .birthday-card h2 {
+            color: #b23a75;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .birthday-card p {
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        .cake {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .birthday-date {
+            display: inline-block;
+            background: #ffe1ee;
+            color: #c2185b;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .scroll-btn {
+            margin-top: 35px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(
+                135deg, #e91e63, #ff79ac
+            );
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 5px 15px #e91e6330;
+            transition: 0.3s;
+        }
+
+        .scroll-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* =========================
+           PAGE 3 - SIX BALLOONS
+        ========================= */
+
+        #memories {
+            background: linear-gradient(
+                180deg,
+                #fff0f6,
+                #f0e5ff
+            );
+        }
+
+        .heading {
+            font-size: clamp(28px, 5vw, 45px);
+            color: #c2185b;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .balloon-grid {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .memory-item {
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .balloon {
+            position: relative;
+            width: 125px;
+            height: 160px;
+            border: none;
+            border-radius: 50% 50% 45% 45%;
+            background: var(--color);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow:
+                inset -12px -12px 25px #0002,
+                0 10px 20px #0001;
+            animation: float 3s ease-in-out infinite;
+            animation-delay: var(--delay);
+            margin-bottom: 70px;
+        }
+
+        .balloon::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 22px;
+            width: 22px;
+            height: 45px;
+            border-radius: 50%;
+            background: #ffffff65;
+            transform: rotate(25deg);
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: calc(50% - 9px);
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 13px solid var(--color);
+        }
+
+        .string {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 2px;
+            height: 65px;
+            background: #9b8390;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0)
+                           rotate(-4deg);
+            }
+
+            50% {
+                transform: translateY(-18px)
+                           rotate(4deg);
+            }
+        }
+
+        .balloon.pop {
+            animation: pop 0.3s forwards;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+            }
+
+            60% {
+                transform: scale(1.4);
+            }
+
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* HIDDEN MEMORY PHOTOS */
+
+        .memory-card {
+            display: none;
+            background: white;
+            width: 100%;
+            padding: 12px 12px 20px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #0002;
+        }
+
+        .memory-card.reveal {
+            display: block;
+            animation: reveal 0.7s ease;
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .memory-card h3 {
+            margin: 12px 0 8px;
+            color: #e91e63;
+        }
+
+        .memory-card p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: scale(0.5)
+                           rotate(-8deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+                           rotate(0);
+            }
+        }
+
+        #counter {
+            margin-top: 30px;
+            font-size: 17px;
+            color: #a62b64;
+            font-weight: bold;
+        }
+
+        /* PROGRESS BAR */
+
+        .progress-container {
+            width: 90%;
+            max-width: 350px;
+            height: 10px;
+            background: #ead5e5;
+            border-radius: 20px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(
+                90deg, #ff4081, #a678de
+            );
+            border-radius: 20px;
+            transition: width 0.5s;
+        }
+
+        /* =========================
+           PAGE 4 - FINAL BIG NOTE
+        ========================= */
+
+        #letter {
+            background: linear-gradient(
+                135deg,
+                #fce4ec,
+                #fff5e1
+            );
+        }
+
+        .letter-card {
+            position: relative;
+            background: #fffdf6;
+            max-width: 800px;
+            width: 100%;
+            padding: 50px 35px;
+            border-radius: 15px;
+            border: 2px solid #f3c9d4;
+            box-shadow: 0 15px 50px #0001;
+        }
+
+        .letter-card h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 5vw, 42px);
+            color: #c2185b;
+            margin-bottom: 30px;
+        }
+
+        .letter-card p {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            line-height: 1.9;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            text-align: right !important;
+            color: #c2185b;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        .heart {
+            font-size: 50px;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 15px;
+        }
+
+        .final-wish {
+            text-align: center !important;
+            font-size: 26px !important;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        .footer-text {
+            margin-top: 35px;
+            font-size: 14px;
+            color: #a67b90;
+        }
+
+        /* =========================
+           CONFETTI ANIMATION
+        ========================= */
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 15px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh)
+                           rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           FLOATING HEARTS
+        ========================= */
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 90;
+            animation: heartFloat 6s linear forwards;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0)
+                           rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-115vh)
+                           rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           MUSIC CONTROL
+        ========================= */
+
+        #musicBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: #e91e63;
+            color: white;
+            font-size: 23px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        /* =========================
+           MOBILE RESPONSIVE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 50px 15px;
+            }
+
+            .balloon-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .balloon {
+                width: 100px;
+                height: 135px;
+            }
+
+            .memory-item {
+                min-height: 270px;
+            }
+
+            .memory-card img {
+                height: 180px;
+            }
+
+            .memory-card h3 {
+                font-size: 16px;
+            }
+
+            .memory-card p {
+                font-size: 13px;
+            }
+
+            .letter-card {
+                padding: 30px 22px;
+            }
+
+            .letter-card p {
+                font-size: 17px;
+            }
+
+            .birthday-card {
+                padding: 30px 20px;
+            }
+
+            .birthday-card p {
+                font-size: 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         PAGE 1 - EMPTY SCREEN
+    ========================== -->
+
+    <div id="welcome">
+
+        <button id="startBtn"
+                onclick="startSurprise()">
+
+            Preee, Click Me ❤️
+
+        </button>
+
+    </div>
+
+    <!-- ENTIRE HIDDEN SURPRISE -->
+
+    <main id="surprise">
+
+        <!-- BACKGROUND MUSIC -->
+
+        <audio id="music" loop preload="none">
+            <source src="music.mp3"
+                    type="audio/mpeg">
+        </audio>
+
+        <button id="musicBtn"
+                aria-label="Toggle background music"
+                onclick="toggleMusic()">
+            🎵
+        </button>
+
+        <!-- =========================
+             PAGE 2 - BIRTHDAY CARD
+        ========================== -->
+
+        <section id="birthday">
+
+            <div class="gift" id="gift">
+
+                <div class="gift-box"></div>
+
+                <div class="gift-lid">
+                    <div class="bow">🎀</div>
+                </div>
+
+            </div>
+
+            <div class="birthday-card"
+                 id="birthdayCard">
+
+                <div class="cake">🎂</div>
+
+                <span class="birthday-date">
+                    December 23 ✨
+                </span>
+
+                <h1>
+                    Happy Birthday Preee! ❤️
+                </h1>
+
+                <h2>
+                    My Beautiful Bestie 🫂
+                </h2>
+
+                <p>
+                    Today is not just an ordinary day.
+                    It's the birthday of someone
+                    really special!
+                    <br><br>
+
+                    Hey Preee, I have something
+                    special for you.
+                    <br><br>
+
+                    This little surprise is made
+                    just for you.
+                    <br><br>
+
+                    Keep scrolling, Birthday Girl! ✨
+                </p>
+
+                <button class="scroll-btn"
+                        onclick="goTo('memories')">
+
+                    Explore Our Memories ↓
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             PAGE 3 - OUR MEMORIES
+        ========================== -->
+
+        <section id="memories">
+
+            <h2 class="heading">
+                Harsha &amp; Preee ❤️
+            </h2>
+
+            <p class="subtitle">
+                Six Balloons, Six Beautiful Memories!
+                <br>
+
+                Preee, pop each balloon to discover
+                a special memory. 🎈
+            </p>
+
+            <div class="balloon-grid">
+
+                <!-- BALLOON 1 -->
+
+                <div class="memory-item">
+
+                    <button class="balloon"
+                            aria-label="Open memory one"
+                            style="--color:#ff4081;
+                                   --delay:0s;"
+                            onclick="popBalloon(this)">
+
+                        1
+                        <span class="string"></span>
+
+                    </button>
+
+                    <div class="memory-card">
+
+                        <img src="pre1.jpeg"
+                             alt="First memory with Preee">
+
+                        <h3>
+                            The Beginning ❤️
+                        </h3>
+
+                        <p>
+                            Every beautiful friendship
+                            begins with an unexpected
+                            moment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BALLOON 2 -->
+
+                <div class="memory-item">
+
+                    <button class="balloon"
+                            aria-label="Open memory two"
+                            style="--color:#9c6ade;
+                                   --delay:0.3s;"
+                            onclick="popBalloon(this)">
+
+                        2
+                        <span class="string"></span>
+
+                    </button>
+
+                    <div class="memory-card">
+
+                        <img src="pre2.jpeg""
+                             alt="Preee smiling">
+
+                        <h3>
+                            That Beautiful Smile 😊
+                        </h3>
+
+                        <p>
+                            Preee, never let that
+                            beautiful smile disappear
+                            from your face.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BALLOON 3 -->
+
+                <div class="memory-item">
+
+                    <button class="balloon"
+                            aria-label="Open memory three"
+                            style="--color:#42a5f5;
+                                   --delay:0.6s;"
+                            onclick="popBalloon(this)">
+
+                        3
+                        <span class="string"></span>
+
+                    </button>
+
+                    <div class="memory-card">
+
+                        <img src="pre3.jpeg"
+                             alt="Funny moments with Preee">
+
+                        <h3>
+                            Our Crazy Moments 😂
+                        </h3>
+
+                        <p>
+                            Our silly conversations,
+                            teasing and funny moments
+                            are unforgettable.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BALLOON 4 -->
+
+                <div class="memory-item">
+
+                    <button class="balloon"
+                            aria-label="Open memory four"
+                            style="--color:#ff9800;
+                                   --delay:0.9s;"
+                            onclick="popBalloon(this)">
+
+                        4
+                        <span class="string"></span>
+
+                    </button>
+
+                    <div class="memory-card">
+
+                        <img src="pre4.jpeg"
+                             alt="Special memory with Preee">
+
+                        <h3>
+                            Unforgettable Moments ✨
+                        </h3>
+
+                        <p>
+                            Some moments become
+                            memories that stay
+                            in our hearts forever.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BALLOON 5 -->
+
+                <div class="memory-item">
+
+                    <button class="balloon"
+                            aria-label="Open memory five"
+                            style="--color:#26bfa6;
+                                   --delay:1.2s;"
+                            onclick="popBalloon(this)">
+
+                        5
+                        <span class="string"></span>
+
+                    </button>
+
+                    <div class="memory-card">
+
+                        <img src="pre5.jpeg"
+                             alt="My bestie Preee">
+
+                        <h3>
+                            My Favourite Bestie 🫶
+                        </h3>
+
+                        <p>
+                            Thank you, Preee,
+                            for being a beautiful
+                            part of my life.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BALLOON 6 -->
+
+                <div class="memory-item">
+
+                    <button class="balloon"
+                            aria-label="Open memory six"
+                            style="--color:#ec70bb;
+                                   --delay:1.5s;"
+                            onclick="popBalloon(this)">
+
+                        6
+                        <span class="string"></span>
+
+                    </button>
+
+                    <div class="memory-card">
+
+                        <img src="pre6.jpeg"
+                             alt="Our beautiful friendship">
+
+                        <h3>
+                            More Memories to Come 💖
+                        </h3>
+
+                        <p>
+                            Six balloons are not enough
+                            to describe our friendship.
+                            Many more memories await us!
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MEMORY COUNTER -->
+
+            <p id="counter" aria-live="polite">
+                0 / 6 Memories Unlocked
+            </p>
+
+            <div class="progress-container">
+                <div id="progressBar"></div>
+            </div>
+
+            <button class="scroll-btn"
+                    id="letterBtn"
+                    style="display:none;"
+                    onclick="goTo('letter')">
+
+                Preee, One Last Surprise 💌
+
+            </button>
+
+        </section>
+
+        <!-- =========================
+             PAGE 4 - FINAL LETTER
+        ========================== -->
+
+        <section id="letter"
+                 style="display:none;">
+
+            <div class="letter-card">
+
+                <div class="heart">❤️</div>
+
+                <h2>
+                    To My Dearest Preee...
+                </h2>
+
+                <p>
+                    First of all, wishing you a very
+                    Happy Birthday, my bestie! 🎂
+                </p>
+
+                <p>
+                    I never expected that someone
+                    would enter my life unexpectedly
+                    and become such a special friend.
+                </p>
+
+                <p>
+                    Our silly conversations,
+                    funny moments, little fights
+                    and endless teasing have become
+                    beautiful memories for me.
+                </p>
+
+                <p>
+                    Preee, I may not always express
+                    how much I value our friendship,
+                    but you are truly a special
+                    person in my life.
+                </p>
+
+                <p>
+                    I don't know what the future
+                    holds, but I hope our friendship
+                    never loses its beautiful meaning.
+                </p>
+
+                <p>
+                    On your special day, I wish you
+                    unlimited happiness, success,
+                    peace, good health and everything
+                    you dream of.
+                </p>
+
+                <p>
+                    Whatever happens in life,
+                    never lose your beautiful smile.
+                    Always believe in yourself and
+                    keep chasing your dreams.
+                </p>
+
+                <p>
+                    Thank you for all the beautiful
+                    memories and for being my bestie.
+                </p>
+
+                <p>
+                    This little website is my way
+                    of making your birthday a little
+                    more special. I hope it brings
+                    a beautiful smile to your face.
+                </p>
+
+                <p class="final-wish">
+
+                    Once Again,
+                    <br>
+                    Happy Birthday Preeeeee!
+                    <br>
+                    ❤️🎂🫂
+
+                </p>
+
+                <p class="signature">
+
+                    With lots of affection,
+                    <br>
+
+                    Your Bestie,
+                    <br>
+
+                    Harsha ❤️
+
+                </p>
+
+            </div>
+
+            <button class="scroll-btn"
+                    onclick="replaySurprise()">
+
+                Replay Our Surprise ↻
+
+            </button>
+
+            <p class="footer-text">
+
+                Made with ❤️ by Harsha
+                <br>
+                Especially for Preee | December 23
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        let unlocked = 0;
+        let started = false;
+        let heartInterval;
+
+        const music =
+            document.getElementById("music");
+
+        const musicBtn =
+            document.getElementById("musicBtn");
+
+        // START THE BIRTHDAY SURPRISE
+
+        function startSurprise() {
+
+            if (started) return;
+
+            started = true;
+
+            document.getElementById("welcome")
+                .style.display = "none";
+
+            document.getElementById("surprise")
+                .style.display = "block";
+
+            document.title =
+                "Happy Birthday Preee ❤️";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "instant"
+            });
+
+            // PLAY BACKGROUND MUSIC
+
+            music.volume = 0.5;
+
+            music.play().catch(() => {
+
+                musicBtn.textContent = "🔇";
+
+            });
+
+            // OPEN THE GIFT BOX
+
+            setTimeout(() => {
+
+                document.getElementById("gift")
+                    .classList.add("open");
+
+                createConfetti(120);
+
+            }, 700);
+
+            // SHOW BIRTHDAY CARD
+
+            setTimeout(() => {
+
+                document.getElementById("birthdayCard")
+                    .classList.add("show");
+
+            }, 1300);
+
+            // START FLOATING HEARTS
+
+            heartInterval = setInterval(
+                createHeart, 1200
+            );
+
+        }
+
+        // POP BALLOON AND REVEAL MEMORY
+
+        function popBalloon(balloon) {
+
+            if (balloon.disabled) return;
+
+            balloon.disabled = true;
+
+            balloon.classList.add("pop");
+
+            createConfetti(30);
+
+            setTimeout(() => {
+
+                balloon.style.display = "none";
+
+                const card = balloon.parentElement
+                    .querySelector(".memory-card");
+
+                card.classList.add("reveal");
+
+                unlocked++;
+
+                // UPDATE MEMORY COUNTER
+
+                document.getElementById("counter")
+                    .textContent =
+                    unlocked +
+                    " / 6 Memories Unlocked";
+
+                // UPDATE PROGRESS BAR
+
+                document.getElementById("progressBar")
+                    .style.width =
+                    (unlocked / 6 * 100) + "%";
+
+                // ALL SIX BALLOONS OPENED
+
+                if (unlocked === 6) {
+
+                    document.getElementById("counter")
+                        .textContent =
+                        "Preee, all memories unlocked! ❤️";
+
+                    document.getElementById("letterBtn")
+                        .style.display = "inline-block";
+
+                    document.getElementById("letter")
+                        .style.display = "flex";
+
+                    createConfetti(150);
+
+                }
+
+            }, 300);
+
+        }
+
+        // SMOOTH SCROLL
+
+        function goTo(id) {
+
+            document.getElementById(id)
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            if (id === "letter") {
+
+                createConfetti(80);
+
+            }
+
+        }
+
+        // MUSIC ON / OFF
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play().then(() => {
+
+                    musicBtn.textContent = "🎵";
+
+                }).catch(() => {
+
+                    musicBtn.textContent = "🔇";
+
+                });
+
+            } else {
+
+                music.pause();
+
+                musicBtn.textContent = "🔇";
+
+            }
+
+        }
+
+        // CREATE CONFETTI
+
+        function createConfetti(amount) {
+
+            const colors = [
+                "#ff4081",
+                "#ffd166",
+                "#9c6ade",
+                "#42a5f5",
+                "#26bfa6",
+                "#ff9800"
+            ];
+
+            for (let i = 0; i < amount; i++) {
+
+                const confetti =
+                    document.createElement("div");
+
+                confetti.className = "confetti";
+
+                confetti.style.left =
+                    Math.random() * 100 + "vw";
+
+                confetti.style.background =
+                    colors[Math.floor(
+                        Math.random() * colors.length
+                    )];
+
+                confetti.style.animationDuration =
+                    (2 + Math.random() * 3) + "s";
+
+                confetti.style.animationDelay =
+                    Math.random() * 0.5 + "s";
+
+                confetti.style.borderRadius =
+                    Math.random() > 0.5
+                    ? "50%" : "2px";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+
+                    confetti.remove();
+
+                }, 6000);
+
+            }
+
+        }
+
+        // CREATE FLOATING HEARTS
+
+        function createHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            const hearts = [
+                "❤️", "💖", "💕", "🩷", "✨"
+            ];
+
+            heart.className = "floating-heart";
+
+            heart.textContent =
+                hearts[Math.floor(
+                    Math.random() * hearts.length
+                )];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 20) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 6000);
+
+        }
+
+        // REPLAY THE ENTIRE SURPRISE
+
+        function replaySurprise() {
+
+            clearInterval(heartInterval);
+
+            music.pause();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "instant"
+            });
+
+            location.reload();
+
+        }
+
+    </script>
+
+</body>
+</html>
